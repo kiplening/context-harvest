@@ -57,25 +57,37 @@ revisiting. A good harvest is **3–10 records, not an essay**.
 
 ---
 
-## Quickstart
+## Use it in your repo
+
+### 1. Install (one command)
+
+From anywhere, point the installer at your repo:
 
 ```bash
-# 1. Drop the convention into your repo
-mkdir -p docs/decisions
-cp templates/0000-template.md docs/decisions/      # or keep it in templates/
-cat templates/CLAUDE.md.snippet >> CLAUDE.md       # so the next agent session loads records
+bash /path/to/context-harvest/install.sh /path/to/your-repo        # core workflow
+bash /path/to/context-harvest/install.sh /path/to/your-repo --ci   # …plus a GitHub Actions gate
+```
 
-# 2. At the end of a feature, capture a record (constraint-first)
+That copies `scripts/` + `templates/` into your repo, creates `docs/decisions/` with an index, and
+appends a decision-records section to your `CLAUDE.md` so the next agent session loads them. It's
+idempotent — safe to re-run. Requires Node ≥18; no `npm install`.
+
+### 2. Per feature: capture → index → validate
+
+```bash
+cd /path/to/your-repo
+
+# In Claude Code, just run the /harvest skill — it drafts the records from the session.
+# Or by hand, one record per constraint / one-way-door decision:
 node scripts/new.mjs "Partition events by tenant" --reversibility one-way --feature event-bus
-#    …fill in the template…
+#   …fill in the template, constraint-first…
 
-# 3. Reindex and validate before you commit (same PR as the code)
-node scripts/index.mjs --dir docs/decisions
+# Then, in the SAME PR as the code:
+node scripts/index.mjs   --dir docs/decisions
 node scripts/validate.mjs --dir docs/decisions
 ```
 
-Scripts are dependency-free Node (≥18) — no `npm install`. With Claude Code, run the **`/harvest`**
-skill instead of step 2 to have the agent scan the session and draft the records for you.
+That's the whole loop. Everything below is *why* it's shaped this way.
 
 ---
 
