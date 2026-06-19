@@ -1,0 +1,19 @@
+{
+  "name": "context-harvest",
+  "version": "0.1.0",
+  "description": "Capture the constraints and irreversible decisions the code can't regenerate — as dated, immutable, append-only records.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Marco",
+  "bin": {
+    "harvest-new": "scripts/new.mjs",
+    "harvest-index": "scripts/index.mjs",
+    "harvest-validate": "scripts/validate.mjs"
+  },
+  "scripts": {
+    "index": "node scripts/index.mjs --dir docs/decisions",
+    "validate": "node scripts/validate.mjs --dir docs/decisions,examples/docs/decisions"
+  },
+  "files": ["scripts/", "templates/", "skills/", ".claude-plugin/"],
+  "engines": { "node": ">=18" }
+}

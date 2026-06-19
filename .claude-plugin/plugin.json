@@ -1,0 +1,8 @@
+{
+  "name": "context-harvest",
+  "version": "0.1.0",
+  "description": "End-of-feature decision harvest: capture the constraints and irreversible decisions the code can't regenerate, as dated, immutable, append-only records.",
+  "author": "Marco",
+  "license": "MIT",
+  "keywords": ["adr", "decision-records", "context-engineering", "documentation", "harvest"]
+}

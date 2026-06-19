@@ -1,0 +1,15 @@
+<!-- Paste this into the target repo's CLAUDE.md so every agent session loads the records. -->
+
+## Decision records (read before changing load-bearing code)
+
+This repo keeps append-only, **constraint-first** decision records in `docs/decisions/`.
+They encode what the code cannot show you: the *why* behind a choice and *which lines are
+load-bearing*.
+
+- **Index:** `docs/decisions/README.md`
+- Before changing the data model, public or event contracts, auth boundaries, or anything
+  flagged `reversibility: one-way`, read the relevant record first.
+- Records are **immutable**. Never edit an `accepted` record — write a new one and set the old
+  one's status to `superseded-by-NNNN`. CI (`scripts/validate.mjs`) enforces this.
+- At the end of a feature, run the **`/harvest`** skill (or `node scripts/new.mjs "<title>"`) to
+  capture only what the code can't say: constraints and irreversible decisions.
